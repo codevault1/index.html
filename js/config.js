@@ -1,7 +1,7 @@
 /* ================= CONFIG ================= */
 const CONFIG = {
   name: "Anshu<33",
-  date: "Sep 26, 2026",
+  date: "Oct 22, 2010",
   quotes: [
     "Another year older.|but never taller then me.",
     "Time moves faster than you think.",
