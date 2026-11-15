@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+  <canvas id="fx"></canvas>
+
+  <canvas id="tunnel"></canvas>
+  <canvas id="fall"></canvas>
+  <div id="quotes" class="layer"><p id="quoteText"></p></div>
+
+  <div id="stage" class="layer">
+    <div id="zoom"><span id="zoomT">Stare to inside big one</span></div>
+    <div id="final">
+      <p id="finalText"></p>
+      <div id="dateStamp"></div>
+      <button id="stopBtn">ok fine</button>
+    </div>
+    <div id="hint">SCROLL &darr;</div>
+  </div>
+
+  <div id="dino" class="layer"><img id="dinoImg" alt=""></div>
+
+  <div id="scare" class="layer"><img id="si" alt=""><video id="sv" playsinline muted preload="auto"></video></div>
+  <div id="cats" class="layer"></div>
+  <div id="flash" class="layer"></div>
+</div>
+
+<div id="scrollSpace"></div>
+<div id="curtain" class="layer"></div>
+<canvas id="flower"></canvas>
+<div id="note"></div>
+<div id="secret"></div>
+<div id="cap"><b id="capName"></b><span id="capDate"></span></div>
+<div id="start" class="layer"><button id="startBtn">Click to Start</button></div>
+
+<!-- Embedded default media (base64). Override via CONFIG. -->
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
