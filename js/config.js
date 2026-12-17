@@ -9,7 +9,7 @@ const CONFIG = {
     "so be yourself, be happy.",
     "If you need help with anything, don't hesitate just ask me ;)"
   ],
-  finalText: "Happy Birthday, {name}.\nmeowrr.\npress the button bitch.",
+  finalText: "Happy Birthday, {name}.\n<3.\npress the button bitch.",
   // Media: "" = use the default file in /assets. Or give a file path / URL.
   laugh: "",        // cat laugh mp3
   scareAudio: "",   // jump-scare sound mp3
