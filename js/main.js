@@ -12,7 +12,8 @@ const SRC = {
   scream: CONFIG.scareAudio || "assets/scream.mp3",
   video:  CONFIG.scareVideo || "assets/scare.mp4",
   poster: CONFIG.scareImage || "assets/poster.jpg",
-  dino:   "assets/dino.png"
+  dino:   "assets/dino.png",
+  flower: CONFIG.flowerImg  || "assets/flower.png"      // falling sakura (save your flower image here)
 };
 
 /* ================= STATE MACHINE (forward only) ================= */
@@ -403,24 +404,46 @@ HANDLERS.SCARE = async () => {
 };
 
 /* Quotes */
-/* Slow falling light-yellow particles (start after cat laugh, behind text) */
+/* Slow falling sakura flowers (start after cat laugh, behind text) */
 const fallCv = $("fall"), fg = fallCv.getContext("2d"), fall = [];
 let fallOn = false, fallT0 = 0;
 function fallResize() { fallCv.width = innerWidth; fallCv.height = innerHeight; }
 addEventListener("resize", () => fallOn && fallResize());
 function fallStart() { fallResize(); fallCv.style.display = "block"; fallT0 = performance.now(); fallOn = true; }
+
+/* sakura sprite: the grey background of the image is keyed out so only the flower falls */
+const flowerSprite = document.createElement("canvas");
+let flowerReady = false;
+(() => {
+  const im = new Image();
+  im.onload = () => {
+    const w = flowerSprite.width = im.naturalWidth, h = flowerSprite.height = im.naturalHeight;
+    const c = flowerSprite.getContext("2d", { willReadFrequently: true });
+    c.drawImage(im, 0, 0);
+    const d = c.getImageData(0, 0, w, h), px = d.data, r0 = px[0], g0 = px[1], b0 = px[2];   // top-left pixel = background colour
+    for (let i = 0; i < px.length; i += 4)
+      if (Math.abs(px[i] - r0) + Math.abs(px[i + 1] - g0) + Math.abs(px[i + 2] - b0) < 40) px[i + 3] = 0;
+    c.putImageData(d, 0, 0); flowerReady = true;
+  };
+  im.src = SRC.flower;
+})();
+
 function fallFrame(now) {
   const ramp = clamp((now - fallT0) / (14000 * CONFIG.timeScale));   // slow build-up
   fg.clearRect(0, 0, fallCv.width, fallCv.height);
-  if (Math.random() < .05 + ramp * .75) fall.push({
-    x: Math.random() * fallCv.width, y: -10, r: Math.random() * 2 + .8, v: (Math.random() * .7 + .35) * (.5 + ramp * .7),
-    sw: Math.random() * 6.28, a: Math.random() * .5 + .4, c: ["#fff3b0", "#ffeb99", "#fff8cc", "#ffe680"][Math.floor(Math.random() * 4)]
+  if (Math.random() < .02 + ramp * .22) fall.push({
+    x: Math.random() * fallCv.width, y: -30, s: Math.random() * 14 + 16, v: (Math.random() * .7 + .35) * (.5 + ramp * .7),
+    sw: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .03, a: Math.random() * .3 + .7
   });
+  fg.imageSmoothingEnabled = false;                                   // keep the pixel-art look
   for (let i = fall.length - 1; i >= 0; i--) {
-    const p = fall[i]; p.y += p.v; p.sw += .02; p.x += Math.sin(p.sw) * .35;
-    if (p.y > fallCv.height + 10) { fall.splice(i, 1); continue; }
-    fg.globalAlpha = p.a * Math.min(1, ramp * 3 + .25); fg.fillStyle = p.c;
-    fg.beginPath(); fg.arc(p.x, p.y, p.r, 0, 6.2832); fg.fill();
+    const p = fall[i]; p.y += p.v; p.sw += .02; p.x += Math.sin(p.sw) * .6; p.rot += p.vr;
+    if (p.y > fallCv.height + 30) { fall.splice(i, 1); continue; }
+    fg.save(); fg.translate(p.x, p.y); fg.rotate(p.rot);
+    fg.globalAlpha = p.a * Math.min(1, ramp * 3 + .25);
+    if (flowerReady) fg.drawImage(flowerSprite, -p.s / 2, -p.s / 2, p.s, p.s);
+    else { fg.fillStyle = "#ffb6c1"; fg.beginPath(); fg.ellipse(0, 0, p.s / 2, p.s / 3, 0, 0, 6.2832); fg.fill(); }   // fallback until the image loads
+    fg.restore();
   }
   fg.globalAlpha = 1;
 }
