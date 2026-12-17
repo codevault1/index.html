@@ -1,15 +1,15 @@
 /* ================= CONFIG ================= */
 const CONFIG = {
-  name: "Anshu<33",
-  date: "Oct 22, 2010",
+  name: "behena<3",
+  date: "12/20, 2011",
   quotes: [
-    "Another year older.|but never taller then me.",
+    "Another year older.|Hope,you;ll be my always sister  .",
     "Time moves faster than you think.",
     "your death is graunthee.",
-    "so be ur self, be happy.",
-    "Thanks for begin my friend."
+    "so be yourself, be happy.",
+    "If you need help with anything, don't hesitate just ask me ;)"
   ],
-  finalText: "Happy Birthday, {name}.\nmeowrr.\npress the button silly.",
+  finalText: "Happy Birthday, {name}.\nmeowrr.\npress the button bitch.",
   // Media: "" = use the default file in /assets. Or give a file path / URL.
   laugh: "",        // cat laugh mp3
   scareAudio: "",   // jump-scare sound mp3
