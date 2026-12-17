@@ -414,8 +414,34 @@ function fallStart() { fallResize(); fallCv.style.display = "block"; fallT0 = pe
 /* sakura sprite: the grey background of the image is keyed out so only the flower falls */
 const flowerSprite = document.createElement("canvas");
 let flowerReady = false;
-(() => {
-  const im = new Image();
+(() => {                                           // built-in pixel sakura: shows right away, no file needed
+  const N = 28, c = flowerSprite.getContext("2d"), TAU = 2 * Math.PI;
+  flowerSprite.width = flowerSprite.height = N;
+  const R = N * .47, cx = N / 2 - .5, cy = N / 2, S = TAU / 5;
+  const polar = (x, y) => {
+    const dx = x - cx, dy = y - cy; let a = Math.atan2(dy, dx) + Math.PI / 2; a = ((a % TAU) + TAU) % TAU;
+    return { d: Math.hypot(dx, dy), u: (a / S) % 1 - .5 };
+  };
+  const inside = (x, y) => {
+    const { d, u } = polar(x, y);
+    const rho = R * (.58 + .42 * Math.pow(Math.cos(Math.PI * u), .6)) - R * .16 * Math.exp(-(u * u) / .006);   // 5 petals, notched tips
+    return d <= rho;
+  };
+  const dots = [];
+  for (let k = 0; k < 5; k++) { const a = k * S + S / 2 - Math.PI / 2; dots.push((Math.round(cx + Math.cos(a) * R * .34)) + "," + (Math.round(cy + Math.sin(a) * R * .34))); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (!inside(x, y)) continue;
+    const edge = !inside(x + 1, y) || !inside(x - 1, y) || !inside(x, y + 1) || !inside(x, y - 1);
+    const { d, u } = polar(x, y);
+    c.fillStyle = edge ? "#2a1a1f"
+      : dots.includes(x + "," + y) ? "#f7c46c"
+      : d < R * .22 ? "#d4607c"
+      : Math.abs(u) > .44 ? "#ea8fa4"
+      : u > .12 ? "#f6a9ba" : "#ffc6d1";
+    c.fillRect(x, y, 1, 1);
+  }
+  flowerReady = true;
+  const im = new Image();                          // if assets/flower.png exists, use your own picture instead
   im.onload = () => {
     const w = flowerSprite.width = im.naturalWidth, h = flowerSprite.height = im.naturalHeight;
     const c = flowerSprite.getContext("2d", { willReadFrequently: true });
@@ -432,7 +458,7 @@ function fallFrame(now) {
   const ramp = clamp((now - fallT0) / (14000 * CONFIG.timeScale));   // slow build-up
   fg.clearRect(0, 0, fallCv.width, fallCv.height);
   if (Math.random() < .02 + ramp * .22) fall.push({
-    x: Math.random() * fallCv.width, y: -30, s: Math.random() * 14 + 16, v: (Math.random() * .7 + .35) * (.5 + ramp * .7),
+    x: Math.random() * fallCv.width, y: -30, s: Math.random() * 14 + 28, v: (Math.random() * .7 + .35) * (.5 + ramp * .7),
     sw: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .03, a: Math.random() * .3 + .7
   });
   fg.imageSmoothingEnabled = false;                                   // keep the pixel-art look
