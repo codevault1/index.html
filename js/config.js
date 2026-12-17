@@ -17,8 +17,8 @@ const CONFIG = {
   scareVideo: "",   // jump-scare video (mp4)
   scareImage: "",   // jump-scare still (poster / fallback)
   flowerColor: [232, 130, 150],   // [r,g,b] outer petal color (peony pink) - change to match something they love
-  note: "made this for you.\n- {from}",   // handwritten note under the flower
-  from: "ME",                               // your name for the note
-  secret: "you found the secret.\nthank you for being you.",  // tap the flower 3 times
+  note: "A little gift for you.\n- {from}",   // handwritten note under the flower
+  from: "not your acutal brother but yea anyways your brother",                               // your name for the note
+  secret: "you found the secret.\nthanks for helping me at that times.",  // tap the flower 3 times
   timeScale: 1      // 1 = normal. Lower = faster (testing)
 };
